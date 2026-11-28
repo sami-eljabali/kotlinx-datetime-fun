@@ -5,6 +5,7 @@
 <h1 align="center"><strong>Kotlinx DateTime Fun</strong></h1>
 <p align="center">Every kotlinx.datetime extension function you'll ever need.</p>
 <p align="center">
+   <a href="https://api.scarf.sh/v2/packages/Eljabali/53339fc8-8d63-4ea3-b00e-56f3053c26db/downloads-badge"><img src="https://api.scarf.sh/v2/packages/Eljabali/53339fc8-8d63-4ea3-b00e-56f3053c26db/downloads-badge"></a>
   <a href="https://github.com/sami-eljabali/kotlinx-datetime-fun/actions?query=branch%3Amain"><img alt="Build Status" src="https://github.com/sami-eljabali/kotlinx-datetime-fun/actions/workflows/main.yml/badge.svg"/></a>
   <a href="https://repo1.maven.org/maven2/org/eljabali/sami/kotlinxdatetimefun/kotlinxdatetimefun/"><img alt="Maven Central" src="https://img.shields.io/maven-central/v/org.eljabali.sami.kotlinxdatetimefun/kotlinxdatetimefun?color=blue"/></a>
   <a href="https://kotlinlang.org"><img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-2.3.21-orange.svg?style=flat&logo=kotlin"/></a>
