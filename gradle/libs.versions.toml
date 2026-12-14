@@ -1,6 +1,6 @@
 [versions]
 kotlin = "2.5.0"
-dokka = "2.3.0"
+dokka = "2.3.1"
 nexusPublish = "2.0.0"
 kotlinxDatetime = "0.8.0"
 junit = "6.1.3"
