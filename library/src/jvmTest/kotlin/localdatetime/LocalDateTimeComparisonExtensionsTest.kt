@@ -1,6 +1,8 @@
 package localdatetime
 
 import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinxdatetimefun.localdatetime.extensions.compareDay
 import kotlinxdatetimefun.localdatetime.extensions.getDayDifference
 import kotlinxdatetimefun.localdatetime.extensions.getHourDifference
 import kotlinxdatetimefun.localdatetime.extensions.getMinuteDifference
@@ -10,6 +12,17 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 
 class LocalDateTimeComparisonExtensionsTest {
+    @Test
+    fun `compareDay distinguishes dates a minute apart across midnight`() {
+        val before = LocalDateTime(2024, 12, 31, 23, 59)
+        val after = LocalDateTime(2025, 1, 1, 0, 0)
+
+        assertEquals(-1, before.compareDay(after, TimeZone.UTC))
+        assertEquals(1, after.compareDay(before, TimeZone.UTC))
+        assertEquals(0, after.compareDay(LocalDateTime(2025, 1, 1, 23, 59), TimeZone.UTC))
+        assertEquals(0, before.getDayDifference(after, TimeZone.UTC))
+    }
+
     @Test
     fun `given 2 dateTimes 1hr and 10m apart, then should see such differences in comparing`() {
         // given

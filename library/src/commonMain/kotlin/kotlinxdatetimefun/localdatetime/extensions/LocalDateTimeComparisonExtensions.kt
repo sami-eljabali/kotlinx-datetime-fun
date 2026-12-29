@@ -7,7 +7,9 @@ import kotlinx.datetime.daysUntil
 import kotlinx.datetime.monthsUntil
 import kotlinx.datetime.periodUntil
 import kotlinx.datetime.toInstant
+import kotlinx.datetime.toLocalDateTime
 import kotlinx.datetime.yearsUntil
+import kotlinxdatetimefun.localdate.extensions.compareDay
 import kotlin.time.Duration
 import kotlin.time.DurationUnit
 
@@ -16,12 +18,9 @@ fun LocalDateTime.compareDay(
     localDateTimeB: LocalDateTime,
     timeZone: TimeZone = TimeZone.currentSystemDefault(),
 ): Int {
-    val dayDifference = this.getDayDifference(localDateTimeB, timeZone)
-    return when {
-        dayDifference > 0 -> -1
-        dayDifference < 0 -> 1
-        else -> 0
-    }
+    val dateA = this.toInstant(timeZone).toLocalDateTime(timeZone).date
+    val dateB = localDateTimeB.toInstant(timeZone).toLocalDateTime(timeZone).date
+    return dateA.compareDay(dateB)
 }
 
 fun LocalDateTime.isEqualDay(
