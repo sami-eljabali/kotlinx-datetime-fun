@@ -134,6 +134,29 @@ class LocalDateTimeMutatingExtensionsTest {
     }
 
     @Test
+    fun `getNext does not skip the Sunday when daylight saving starts`() {
+        val zone = TimeZone.of("America/New_York")
+        val saturday = LocalDateTime(2024, 3, 9, 23, 30)
+        val sunday = LocalDateTime(2024, 3, 10, 23, 30)
+
+        assertEquals(sunday, saturday.getNext(DayOfWeek.SUNDAY, timeZone = zone))
+        assertEquals(saturday, sunday.getLast(DayOfWeek.SATURDAY, timeZone = zone))
+    }
+
+    @Test
+    fun `day and week shifts keep the local time when daylight saving ends`() {
+        val zone = TimeZone.of("America/New_York")
+        val start = LocalDateTime(2024, 11, 3, 0, 30)
+        val nextDay = LocalDateTime(2024, 11, 4, 0, 30)
+        val nextWeek = LocalDateTime(2024, 11, 10, 0, 30)
+
+        assertEquals(nextDay, start.plusDays(1, zone))
+        assertEquals(start, nextDay.minusDays(1, zone))
+        assertEquals(nextWeek, start.plusWeeks(1, zone))
+        assertEquals(start, nextWeek.minusWeeks(1, zone))
+    }
+
+    @Test
     fun `plusDays should correctly add days`() {
         val result = testDateTime.plusDays(10, testTimeZone)
         assertEquals(2023, result.year)

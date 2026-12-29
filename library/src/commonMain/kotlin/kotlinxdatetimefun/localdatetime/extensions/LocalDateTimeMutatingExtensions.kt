@@ -1,10 +1,13 @@
 package kotlinxdatetimefun.localdatetime.extensions
 
+import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.minus
+import kotlinx.datetime.plus
 import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
 import kotlinxdatetimefun.localdate.extensions.atEndOfMonth
@@ -12,11 +15,9 @@ import kotlinxdatetimefun.localdate.extensions.atStartOfMonth
 import kotlinxdatetimefun.localdate.extensions.withDay
 import kotlinxdatetimefun.localdate.extensions.withMonth
 import kotlinxdatetimefun.localdate.extensions.withYear
-import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
-import kotlin.time.times
 
 fun LocalDateTime.toLocalDate(): LocalDate =
     LocalDate(
@@ -90,13 +91,17 @@ fun LocalDateTime.plusWeeks(
 ): LocalDateTime =
     this
         .toInstant(timeZone)
-        .plus(7 * weeks.days)
+        .plus(weeks, DateTimeUnit.WEEK, timeZone)
         .toLocalDateTime(timeZone)
 
 fun LocalDateTime.minusWeeks(
     weeks: Int,
     timeZone: TimeZone = TimeZone.currentSystemDefault(),
-): LocalDateTime = this.plusWeeks(-weeks, timeZone)
+): LocalDateTime =
+    this
+        .toInstant(timeZone)
+        .minus(weeks, DateTimeUnit.WEEK, timeZone)
+        .toLocalDateTime(timeZone)
 
 fun LocalDateTime.plusDays(
     days: Int,
@@ -104,13 +109,17 @@ fun LocalDateTime.plusDays(
 ): LocalDateTime =
     this
         .toInstant(timeZone)
-        .plus(days.days)
+        .plus(days, DateTimeUnit.DAY, timeZone)
         .toLocalDateTime(timeZone)
 
 fun LocalDateTime.minusDays(
     days: Int,
     timeZone: TimeZone = TimeZone.currentSystemDefault(),
-): LocalDateTime = this.plusDays(-days, timeZone)
+): LocalDateTime =
+    this
+        .toInstant(timeZone)
+        .minus(days, DateTimeUnit.DAY, timeZone)
+        .toLocalDateTime(timeZone)
 
 fun LocalDateTime.plusHours(
     hours: Int,
