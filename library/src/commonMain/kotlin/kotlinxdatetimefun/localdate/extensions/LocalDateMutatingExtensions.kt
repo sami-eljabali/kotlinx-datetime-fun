@@ -1,6 +1,7 @@
 package kotlinxdatetimefun.localdate.extensions
 
 import kotlinx.datetime.DatePeriod
+import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
@@ -19,9 +20,9 @@ fun LocalDate.plusMonths(months: Int): LocalDate = this.plus(period = DatePeriod
 
 fun LocalDate.minusMonths(months: Int): LocalDate = this.minus(period = DatePeriod(months = months))
 
-fun LocalDate.plusWeeks(weeks: Int): LocalDate = this.plus(period = DatePeriod(days = weeks * 7))
+fun LocalDate.plusWeeks(weeks: Int): LocalDate = this.plus(weeks, DateTimeUnit.WEEK)
 
-fun LocalDate.minusWeeks(weeks: Int): LocalDate = this.minus(period = DatePeriod(days = weeks * 7))
+fun LocalDate.minusWeeks(weeks: Int): LocalDate = this.minus(weeks, DateTimeUnit.WEEK)
 
 fun LocalDate.plusDays(days: Int): LocalDate = this.plus(period = DatePeriod(days = days))
 
