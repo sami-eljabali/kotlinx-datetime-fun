@@ -10,9 +10,11 @@ import kotlinxdatetimefun.localdate.extensions.getLast
 import kotlinxdatetimefun.localdate.extensions.getNext
 import kotlinxdatetimefun.localdate.extensions.minusDays
 import kotlinxdatetimefun.localdate.extensions.minusMonths
+import kotlinxdatetimefun.localdate.extensions.minusWeeks
 import kotlinxdatetimefun.localdate.extensions.minusYears
 import kotlinxdatetimefun.localdate.extensions.plusDays
 import kotlinxdatetimefun.localdate.extensions.plusMonths
+import kotlinxdatetimefun.localdate.extensions.plusWeeks
 import kotlinxdatetimefun.localdate.extensions.plusYears
 import kotlinxdatetimefun.localtime.MAX
 import kotlinxdatetimefun.localtime.MIN
@@ -20,6 +22,15 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 
 class LocalDateMutatingExtensionsTest {
+    @Test
+    fun `week offsets can span more days than fit in an Int`() {
+        val epoch = LocalDate(1970, 1, 1)
+        val weeks = Int.MAX_VALUE / 7 + 1
+
+        assertEquals(7L * weeks, epoch.plusWeeks(weeks).toEpochDays())
+        assertEquals(-7L * weeks, epoch.minusWeeks(weeks).toEpochDays())
+    }
+
     @Test
     fun `test minusMonths with negative months`() {
         val date = LocalDate(2023, 1, 31)
